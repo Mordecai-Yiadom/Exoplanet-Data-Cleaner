@@ -73,7 +73,7 @@ with open(OUTPUT_FILE_PATH, 'w', newline='') as csvfile:
 
 #Write missing attribute report
 with open(MISSING_ATTRIBUTES_REPORT_PATH, "w") as report:
+    report.write(f"Total Incomplete Entries: {len(invalid_rows)}\n---------------------------------\n\n")
     for row in invalid_rows:
         report.write(f"{row}\n")
-    report.write(f"\nTotal Missing Attributes: {len(invalid_rows)}")
         
