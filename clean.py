@@ -1,8 +1,10 @@
 import csv
+import os
 import exoplanet
 
 INPUT_FILE_PATH = 'in/exoplanets.csv'
 OUTPUT_FILE_PATH = 'out/exoplanets-cleaned.csv'
+OUTPUT_FILE_DIR = "out"
 MISSING_ATTRIBUTES_REPORT_PATH = "out/exoplanets-missing-attributes-report.txt"
 
 def parse_exoplanet(row):
@@ -35,6 +37,9 @@ with open(INPUT_FILE_PATH, newline='') as csvfile:
 
 
 #Write planet entries to new file
+if not os.path.isdir(OUTPUT_FILE_DIR): 
+    os.makedirs(OUTPUT_FILE_DIR)
+
 with open(OUTPUT_FILE_PATH, 'w', newline='') as csvfile:
     fieldnames = ['name',
                   'distance',
