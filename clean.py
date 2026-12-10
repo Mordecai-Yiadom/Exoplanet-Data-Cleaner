@@ -5,7 +5,7 @@ import exoplanet
 INPUT_FILE_PATH = 'in/exoplanets.csv'
 OUTPUT_FILE_PATH = 'out/exoplanets-cleaned.csv'
 OUTPUT_FILE_DIR = "out"
-MISSING_ATTRIBUTES_REPORT_PATH = "out/exoplanets-missing-attributes-report.txt"
+INVALID_ENTRIES_REPORT_PATH = "out/exoplanets-invalid-entries-report.txt"
 
 def parse_exoplanet(row):
     return exoplanet.Exoplanet(row['name'], 
@@ -72,8 +72,8 @@ with open(OUTPUT_FILE_PATH, 'w', newline='') as csvfile:
 
 
 #Write missing attribute report
-with open(MISSING_ATTRIBUTES_REPORT_PATH, "w") as report:
-    report.write(f"Total Incomplete Entries: {len(invalid_rows)}\n---------------------------------\n\n")
+with open(INVALID_ENTRIES_REPORT_PATH, "w") as report:
+    report.write(f"Total Invalid Entries: {len(invalid_rows)}\n---------------------------------\n\n")
     for row in invalid_rows:
         report.write(f"{row}\n")
         

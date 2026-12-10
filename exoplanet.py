@@ -37,15 +37,17 @@ class Exoplanet:
                  orbital_period, 
                  eccentricity, 
                  detection_method):
-        self.name = name
-        self.distance = distance
-        self.stellar_magnitude = stellar_magnitude
-        self.planet_type = planet_type
-        self.discovery_year = discovery_year
-        self.orbital_radius = orbital_radius
-        self.orbital_period = orbital_period
-        self.eccentricity = eccentricity
-        self.detection_method = detection_method
+
+        
+        self.name = Exoplanet._validateString(name)
+        self.distance = float(distance)
+        self.stellar_magnitude = float(stellar_magnitude)
+        self.planet_type = Exoplanet._validateString(planet_type)
+        self.discovery_year = Exoplanet._validateString(discovery_year)
+        self.orbital_radius = float(orbital_radius)
+        self.orbital_period = float(orbital_period)
+        self.eccentricity = float(eccentricity)
+        self.detection_method = Exoplanet._validateString(detection_method)
 
         mass_multiplier = float(mass_multiplier)
         
@@ -62,10 +64,11 @@ class Exoplanet:
                 self.radius = radius_multiplier * RADIUS_OF_JUPITER
             case "Earth":
                 self.radius = radius_multiplier * RADIUS_OF_EARTH
-        
-    def toCSVEntry(self):
-        pass
-    
+
+    def _validateString(s: str) -> str:
+        if(s == None or len(s) == 0):
+            raise Exception("Invalid nomial value")
+        return s
 
 
     

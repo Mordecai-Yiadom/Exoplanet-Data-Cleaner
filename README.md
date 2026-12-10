@@ -4,7 +4,7 @@ This project cleans missing and combines entries and attributes a from the a dat
 
 
 ### How are missing attributes handled?
-If there is any data missing from an entry, it is simply discarded and reported to the user a file called: `out/exoplanets-missing-attributes-report.txt`.
+If there is any data missing from an entry, it is simply discarded and reported to the user a file called: `out/exoplanets-invalid-entries-report.txt`.
 
 ### What attributes were combined?
 The mass_wrt and mass_multiplier attributes are combined together to create be one attribute `mass` 10e24 kilograms (kg).
